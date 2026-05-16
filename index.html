@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- ============================================================
+  PAGE TITLE — shown on browser tab
+  Change "Rashmi & Bharat" to any names you like
+============================================================ -->
+<title>Rashmi & Bharat — 25 Years</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   COLOURS — change hex codes here to retheme the whole site
+============================================================ */
+:root {
+  --cream:      #FAF6EF;   /* main background */
+  --parchment:  #F2EBD9;   /* alternate section bg */
+  --blush:      #F5E6D8;   /* video section bg */
+  --terracotta: #C47A5A;   /* accent colour */
+  --dark:       #1C0F08;   /* footer / dark bg */
+  --gold:       #C9963A;   /* gold line accents */
+  --gold-lt:    #E8C97A;   /* lighter gold */
+  --text:       #2A1A10;   /* main text */
+  --text-mid:   #6B4A30;   /* secondary text */
+  --text-lt:    #A07850;   /* muted text */
+  --white:      #FFFCF7;   /* card white */
+}
+
+/* ── RESET ── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* ── STARS (fixed background, full page) ── */
+#stars-canvas {
+  position: fixed; inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.5;
+}
+
+/* ── LOADER ── */
+#loader {
+  position: fixed; inset: 0;
+  background: var(--cream);
+  z-index: 9999;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 1rem;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+#loader.hide { opacity: 0; visibility: hidden; }
+.loader-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem; font-style: italic;
+  color: var(--terracotta);
+  animation: fadeInOut 1.8s ease-in-out infinite;
+}
+.loader-bar { width: 120px; height: 2px; background: var(--parchment); border-radius: 2px; overflow: hidden; }
+.loader-fill { height: 100%; background: var(--gold); animation: loadFill 1.5s ease forwards; }
+@keyframes loadFill   { from { width: 0 } to { width: 100% } }
+@keyframes fadeInOut  { 0%,100% { opacity: 0.3 } 50% { opacity: 1 } }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 1.2rem 3rem;
+  display: flex; justify-content: space-between; align-items: center;
+  transition: all 0.4s ease;
+}
+nav.scrolled {
+  background: rgba(250,246,239,0.94);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(196,122,90,0.15);
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem; font-style: italic;
+  color: var(--terracotta);
+  text-decoration: none;
+  letter-spacing: 0.05em;
+}
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a {
+  font-size: 0.7rem; letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-mid); text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--terracotta); }
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  position: relative; z-index: 1;
+  padding: 6rem 2rem 4rem;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 60% at 15% 40%, rgba(232,200,122,0.18) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 50% at 85% 60%, rgba(196,122,90,0.12) 0%, transparent 55%),
+    radial-gradient(ellipse 80% 70% at 50% 100%, rgba(245,230,216,0.5) 0%, transparent 50%);
+}
+/* floating petals background decoration */
+.petal {
+  position: absolute; border-radius: 50% 0 50% 0;
+  opacity: 0.06; animation: floatUp linear infinite;
+}
+@keyframes floatUp {
+  0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
+  10%  { opacity: 0.06; }
+  90%  { opacity: 0.06; }
+  100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+}
+
+/* small label above the names */
+.hero-eyebrow {
+  font-size: 0.68rem; letter-spacing: 0.45em;
+  text-transform: uppercase; color: var(--terracotta);
+  margin-bottom: 1.8rem;
+  display: flex; align-items: center; gap: 1rem;
+}
+.hero-eyebrow::before, .hero-eyebrow::after {
+  content: ''; width: 40px; height: 1px;
+  background: var(--terracotta); opacity: 0.5;
+}
+
+/* the big names */
+.hero-names {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3.8rem, 10vw, 8rem);
+  font-weight: 300; line-height: 0.95;
+  text-align: center; color: var(--dark);
+}
+.hero-names .name-rashmi { display: block; }
+.hero-names .amp {
+  display: block; font-size: 0.38em;
+  font-style: italic; color: var(--terracotta);
+  margin: 0.15em 0; letter-spacing: 0.1em;
+}
+.hero-names .name-bharat { display: block; }
+
+/* date below names */
+.hero-date {
+  margin-top: 2.2rem;
+  font-family: 'Lora', serif; font-size: 1rem;
+  font-style: italic; color: var(--text-mid); letter-spacing: 0.08em;
+}
+
+/* thin vertical gold line */
+.hero-divider {
+  width: 1px; height: 60px;
+  background: linear-gradient(180deg, transparent, var(--gold), transparent);
+  margin: 2.5rem auto;
+}
+
+/* tagline below the divider */
+.hero-tagline {
+  font-family: 'Lora', serif;
+  font-size: clamp(1rem, 2.2vw, 1.3rem);
+  font-style: italic; color: var(--text-mid);
+  text-align: center; max-width: 500px; line-height: 1.7;
+}
+
+/* scroll arrow at bottom of hero */
+.scroll-hint {
+  position: absolute; bottom: 2.5rem;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  animation: bob 2s ease-in-out infinite;
+}
+.scroll-hint span { font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--text-lt); }
+.scroll-line { width: 1px; height: 35px; background: linear-gradient(180deg, var(--gold), transparent); }
+@keyframes bob { 0%,100% { transform: translateY(0) } 50% { transform: translateY(6px) } }
+
+/* ── SHARED SECTION STYLES ── */
+section { position: relative; z-index: 1; }
+.s-inner { max-width: 1100px; margin: 0 auto; padding: 6rem 2rem; }
+
+/* small uppercase label above section title */
+.s-label {
+  font-size: 0.62rem; letter-spacing: 0.4em;
+  text-transform: uppercase; color: var(--terracotta);
+  display: block; margin-bottom: 0.8rem;
+}
+/* section heading */
+.s-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  font-weight: 400; color: var(--dark);
+  line-height: 1.15; margin-bottom: 0.6rem;
+}
+.s-title em { font-style: italic; color: var(--terracotta); }
+/* section subtitle / description */
+.s-sub {
+  font-family: 'Lora', serif; font-style: italic;
+  font-size: 1rem; color: var(--text-lt); margin-bottom: 3rem;
+}
+/* short gold decorative bar */
+.gold-bar {
+  width: 50px; height: 2px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-lt));
+  margin-bottom: 3rem; border-radius: 2px;
+}
+
+/* ── RELATIVES VIDEO SECTION ── */
+#relatives { background: var(--blush); }
+
+.video-single-card {
+  background: var(--white);
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(196,122,90,0.15);
+  box-shadow: 0 8px 40px rgba(107,63,42,0.08);
+}
+
+/* the video embed area — 16:9 ratio */
+.video-embed-area {
+  width: 100%; aspect-ratio: 16 / 9;
+  background: var(--dark);
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+}
+
+/*
+  ============================================================
+  HOW TO ADD YOUR RELATIVES VIDEO
+  ============================================================
+  Option A — YouTube:
+    1. Go to your YouTube video
+    2. Click Share → Embed → copy the iframe code
+    3. Delete the entire <div class="video-placeholder"> block below
+    4. Paste your iframe inside <div class="video-embed-area">
+    Example:
+      <div class="video-embed-area">
+        <iframe width="100%" height="100%"
+          src="https://www.youtube.com/embed/PASTE_VIDEO_ID_HERE"
+          frameborder="0" allowfullscreen
+          style="position:absolute;inset:0;width:100%;height:100%">
+        </iframe>
+      </div>
+
+  Option B — Your own video file (e.g. family-video.mp4):
+    <div class="video-embed-area">
+      <video src="family-video.mp4" controls
+        style="width:100%;height:100%;object-fit:cover">
+      </video>
+    </div>
+
+  Option C — Google Drive:
+    Share video → Get link → change /view to /preview in the URL
+    <div class="video-embed-area">
+      <iframe src="https://drive.google.com/file/d/YOUR_FILE_ID/preview"
+        width="100%" height="100%"
+        style="position:absolute;inset:0;width:100%;height:100%;border:none">
+      </iframe>
+    </div>
+  ============================================================
+-->
+.video-placeholder {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 1rem; width: 100%; height: 100%;
+  color: rgba(255,255,255,0.4);
+}
+.play-circle {
+  width: 72px; height: 72px; border-radius: 50%;
+  border: 2px solid rgba(201,150,58,0.5);
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.3s ease; cursor: pointer;
+}
+.play-circle:hover { background: var(--gold); border-color: var(--gold); }
+.play-triangle {
+  width: 0; height: 0;
+  border-top: 11px solid transparent;
+  border-bottom: 11px solid transparent;
+  border-left: 19px solid var(--gold);
+  margin-left: 5px;
+  transition: border-left-color 0.3s;
+}
+.play-circle:hover .play-triangle { border-left-color: var(--dark); }
+.video-placeholder-text {
+  font-size: 0.75rem; letter-spacing: 0.2em;
+  text-transform: uppercase; color: rgba(255,255,255,0.25);
+  text-align: center; line-height: 1.8;
+}
+
+/* caption bar below the video */
+.video-caption-bar {
+  padding: 1.8rem 2rem;
+  display: flex; align-items: center; justify-content: space-between;
+  border-top: 1px solid rgba(196,122,90,0.12);
+  flex-wrap: wrap; gap: 1rem;
+}
+.vc-tag { font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--terracotta); display: block; margin-bottom: 0.3rem; }
+.vc-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem; font-style: italic; color: var(--dark);
+}
+.vc-note { font-size: 0.78rem; color: var(--text-lt); font-family: 'Lora', serif; font-style: italic; }
+
+/* ── PERSONAL Q&A (no password, just open) ── */
+#qna { background: var(--parchment); }
+
+.qna-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.qna-card {
+  background: var(--white);
+  border: 1px solid rgba(196,122,90,0.15);
+  border-radius: 20px; padding: 2rem;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.qna-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(107,63,42,0.1);
+}
+/* question number */
+.qna-num {
+  font-size: 0.6rem; letter-spacing: 0.35em;
+  text-transform: uppercase; color: var(--terracotta);
+  display: block; margin-bottom: 0.8rem;
+}
+/* the question text */
+.qna-question {
+  font-family: 'Lora', serif; font-style: italic;
+  font-size: 1rem; color: var(--text-mid);
+  line-height: 1.7; margin-bottom: 1.2rem;
+}
+/* the answer text */
+.qna-answer {
+  font-size: 0.92rem; color: var(--text);
+  line-height: 1.8; padding-top: 1rem;
+  border-top: 1px solid rgba(196,122,90,0.15);
+}
+.qna-answer strong { color: var(--terracotta); font-weight: 500; }
+
+/* ── MEMORIES PINTEREST GRID ── */
+#memories { background: var(--cream); }
+
+.pin-grid {
+  columns: 3 180px; column-gap: 16px;
+  margin-top: 3rem;
+}
+.pin-item {
+  break-inside: avoid; margin-bottom: 16px;
+  border-radius: 18px; overflow: hidden;
+  position: relative; cursor: pointer;
+  transition: transform 0.3s ease;
+}
+.pin-item:hover { transform: scale(0.97); }
+.pin-placeholder {
+  background: var(--parchment);
+  border: 1.5px dashed rgba(196,122,90,0.25);
+  border-radius: 18px;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 8px; padding: 2.5rem 1.5rem;
+  font-family: 'Lora', serif; font-style: italic;
+  font-size: 0.9rem; color: var(--text-lt); text-align: center;
+  transition: border-color 0.3s;
+}
+.pin-item:hover .pin-placeholder { border-color: var(--terracotta); }
+.pin-photo-label {
+  font-size: 0.6rem; letter-spacing: 0.25em;
+  text-transform: uppercase; color: var(--text-lt);
+}
+
+/* vary pin heights for masonry feel */
+.pin-item:nth-child(1) .pin-placeholder { min-height: 220px; }
+.pin-item:nth-child(2) .pin-placeholder { min-height: 300px; }
+.pin-item:nth-child(3) .pin-placeholder { min-height: 180px; }
+.pin-item:nth-child(4) .pin-placeholder { min-height: 270px; }
+.pin-item:nth-child(5) .pin-placeholder { min-height: 200px; }
+.pin-item:nth-child(6) .pin-placeholder { min-height: 250px; }
+.pin-item:nth-child(7) .pin-placeholder { min-height: 190px; }
+.pin-item:nth-child(8) .pin-placeholder { min-height: 230px; }
+
+/*
+  ============================================================
+  HOW TO ADD REAL PHOTOS
+  ============================================================
+  For each photo you want to show, find a .pin-item block and
+  replace the inner <div class="pin-placeholder">...</div> with:
+
+    <img src="photo-filename.jpg"
+         alt="A description of the photo"
+         style="width:100%;display:block;border-radius:18px;">
+
+  Put your image files in the same folder as this HTML file.
+  ============================================================
+-->
+
+/* ── TIMELINE ── */
+#timeline { background: var(--white); }
+
+.timeline { position: relative; margin-top: 3rem; }
+.timeline::before {
+  content: '';
+  position: absolute; left: 50%; transform: translateX(-50%);
+  top: 0; bottom: 0; width: 1px;
+  background: linear-gradient(180deg, var(--gold-lt), var(--gold), var(--gold-lt));
+}
+.tl-item {
+  display: flex; justify-content: flex-end;
+  padding-right: calc(50% + 2.5rem);
+  margin-bottom: 3rem; position: relative;
+  opacity: 0; transform: translateX(-18px);
+  transition: all 0.6s ease;
+}
+.tl-item.right {
+  justify-content: flex-start;
+  padding-right: 0; padding-left: calc(50% + 2.5rem);
+  transform: translateX(18px);
+}
+.tl-item.visible { opacity: 1; transform: translateX(0); }
+.tl-dot {
+  position: absolute; left: 50%; transform: translateX(-50%);
+  top: 1.2rem; width: 12px; height: 12px;
+  border-radius: 50%; background: var(--gold);
+  border: 3px solid var(--white); box-shadow: 0 0 0 1px var(--gold); z-index: 1;
+}
+.tl-content {
+  background: var(--white); border: 1px solid rgba(196,122,90,0.18);
+  border-radius: 16px; padding: 1.5rem; max-width: 340px;
+  box-shadow: 0 4px 20px rgba(107,63,42,0.06);
+}
+.tl-year {
+  font-family: 'Playfair Display', serif; font-size: 0.85rem;
+  font-weight: 700; color: var(--gold);
+  letter-spacing: 0.2em; margin-bottom: 0.35rem; display: block;
+}
+.tl-text { font-size: 0.95rem; color: var(--text-mid); line-height: 1.65; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--dark); position: relative;
+  overflow: hidden; z-index: 1;
+}
+.footer-stars {
+  position: absolute; inset: 0;
+  pointer-events: none; opacity: 0.45;
+}
+.footer-inner {
+  max-width: 700px; margin: 0 auto;
+  padding: 5rem 2rem 3rem;
+  text-align: center; position: relative; z-index: 1;
+}
+.footer-ornament {
+  font-family: 'Playfair Display', serif; font-size: 1rem;
+  color: var(--gold); letter-spacing: 0.5em;
+  margin-bottom: 2rem; opacity: 0.6;
+}
+.footer-names {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 300; color: var(--gold-lt);
+  margin-bottom: 0.5rem; line-height: 1;
+}
+.footer-years {
+  font-family: 'Lora', serif; font-style: italic;
+  font-size: 1rem; color: rgba(255,255,255,0.3);
+  letter-spacing: 0.1em; margin-bottom: 3rem;
+}
+.footer-divider {
+  width: 60px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 0 auto 3rem;
+}
+.children-section { margin-bottom: 3rem; }
+.children-label {
+  font-size: 0.6rem; letter-spacing: 0.4em;
+  text-transform: uppercase; color: rgba(255,255,255,0.25);
+  margin-bottom: 1.2rem; display: block;
+}
+.children-names {
+  display: flex; flex-wrap: wrap;
+  justify-content: center; gap: 0.8rem 2rem;
+}
+/* each child's name — add more <span> tags to add more names */
+.child-name {
+  font-family: 'Lora', serif; font-style: italic;
+  font-size: 1.1rem; color: rgba(255,255,255,0.6);
+}
+.child-name::before { content: '✦ '; font-style: normal; color: var(--gold); font-size: 0.7em; }
+.footer-made {
+  font-size: 0.62rem; letter-spacing: 0.25em;
+  text-transform: uppercase; color: rgba(255,255,255,0.15);
+  margin-top: 2rem;
+}
+
+/* ── SCROLL REVEAL ANIMATION ── */
+.reveal {
+  opacity: 0; transform: translateY(22px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ── RESPONSIVE ── 
+@media (max-width: 640px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { display: none; }
+  .s-inner { padding: 4rem 1.2rem; }
+  .pin-grid { columns: 2 130px; }
+  .timeline::before { left: 1rem; }
+  .tl-item, .tl-item.right { padding-right: 0; padding-left: 3rem; justify-content: flex-start; }
+  .tl-dot { left: 1rem; }
+  .tl-content { max-width: 100%; }
+  .video-caption-bar { flex-direction: column; }
+}*/
+
+@media (max-width: 640px) {
+  /* nav */
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { display: none; }
+
+  /* hero */
+  #hero { padding: 5rem 1.5rem 3rem; }
+  .hero-eyebrow { font-size: 0.55rem; letter-spacing: 0.3em; }
+  .hero-tagline { font-size: 0.95rem; }
+  .hero-divider { height: 40px; margin: 1.8rem auto; }
+
+  /* sections */
+  .s-inner { padding: 3.5rem 1.2rem; }
+  .s-title { font-size: 1.8rem; }
+
+  /* video caption bar stacks vertically */
+  .video-caption-bar { flex-direction: column; gap: 0.5rem; }
+
+  /* qna full width cards */
+  .qna-grid { grid-template-columns: 1fr; }
+
+  /* timeline goes single column on mobile */
+  .timeline::before { left: 1rem; }
+  .tl-item,
+  .tl-item.right {
+    padding-right: 0;
+    padding-left: 3rem;
+    justify-content: flex-start;
+    transform: none;
+  }
+  .tl-dot { left: 1rem; }
+  .tl-content { max-width: 100%; }
+
+  /* photo grid goes 2 columns */
+  .pin-grid { columns: 2 130px; }
+
+  /* footer names smaller */
+  .footer-names { font-size: 1.8rem; }
+  .children-names { gap: 0.5rem 1.2rem; }
+
+  /* party popper button stays but slightly smaller */
+  #popper-btn { width: 48px; height: 48px; font-size: 1.3rem; bottom: 1.2rem; right: 1.2rem; }
+}
+
+
+
+/* ── PARTY POPPER BUTTON ── */
+#popper-btn {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 500;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: none;
+  font-size: 1.6rem;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(201,150,58,0.4);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#popper-btn:hover {
+  transform: scale(1.12);
+  box-shadow: 0 8px 30px rgba(201,150,58,0.5);
+}
+#popper-btn:active { transform: scale(0.95); }
+
+
+</style>
+</head>
+<body>
+
+<!-- PASSWORD GATE — edit the password and hint below -->
+<!--<div id="gate" style="
+  position:fixed;inset:0;z-index:99999;
+  background:#FAF6EF;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  gap:1.2rem;padding:2rem;
+  font-family:'DM Sans',sans-serif;
+">
+  <div style="
+    font-family:'Playfair Display',serif;
+    font-size:clamp(1.8rem,6vw,3rem);
+    font-style:italic;color:#C47A5A;
+    text-align:center;line-height:1.1;
+  ">Rashmi & Bharat Anniversary</div>
+
+  <div style="width:50px;height:1.5px;background:#C9963A;border-radius:2px;"></div>
+
+  <div style="
+    font-family:'Playfair Display',serif;
+    font-style:italic;font-size:1rem;
+    color:#A07850;text-align:center;
+    max-width:320px;line-height:1.7;
+  ">
+    
+    This is a private family page.<br>Enter the password to continue.
+  </div>
+
+  <input id="gate-input" type="password"
+    placeholder="Enter password"
+    onkeydown="if(event.key==='Enter')checkGate()"
+    style="
+      border:1.5px solid #C9963A;
+      border-radius:100px;
+      padding:0.8rem 1.8rem;
+      font-family:'DM Sans',sans-serif;
+      font-size:1rem;letter-spacing:0.15em;
+      color:#2A1A10;background:#FFFCF7;
+      outline:none;text-align:center;
+      width:100%;max-width:280px;
+    "
+  >
+
+  <button onclick="checkGate()" style="
+    background:#C9963A;border:none;
+    border-radius:100px;
+    padding:0.8rem 2.2rem;
+    font-family:'DM Sans',sans-serif;
+    font-size:0.9rem;letter-spacing:0.1em;
+    color:#FFFCF7;cursor:pointer;
+  ">Enter</button>
+
+  <div id="gate-err" style="
+    font-size:0.8rem;color:#C47A5A;
+    min-height:1.2em;
+  "></div>
+
+  <div style="
+    font-size:0.6rem;letter-spacing:0.35em;
+    text-transform:uppercase;color:#A07850;
+    margin-top:0.5rem;
+  ">19 May 2001 — 19 May 2026 </div>
+</div>-->
+
+<!-- ============================================================
+  LOADER — shows while page loads
+  Change "R & B" to initials or any short text
+============================================================ -->
+<div id="loader">
+  <div class="loader-name">R & B</div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+
+<!-- Stars background canvas — do not remove -->
+<canvas id="stars-canvas"></canvas>
+
+<!-- ============================================================
+  NAV BAR
+  - .nav-logo = the small logo top left — change "Rashmi & Bharat"
+  - Each <li><a href="#section-id">Label</a></li> = a nav link
+  - href must match the id of the section below (e.g. href="#relatives" matches <section id="relatives">)
+============================================================ -->
+<nav id="nav">
+  <a href="#hero" class="nav-logo">Rashmi & Bharat</a>
+  <ul class="nav-links">
+    <li><a href="#relatives">Wrapped</a></li>
+    <li><a href="#memories">Memories</a></li>
+  </ul>
+</nav>
+
+<!-- ============================================================
+  HERO SECTION
+  Edit the following:
+  - .hero-eyebrow   → the small text above the names (e.g. "19 May 2000 · Silver Anniversary")
+  - .name-rashmi    → first name
+  - .amp            → the & symbol (keep as is, or change to "and")
+  - .name-bharat    → second name
+  - .hero-date      → the date shown below the names
+  - .hero-tagline   → the italic quote below the divider line
+============================================================ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+
+  <!-- floating decorative petals — purely visual, safe to leave -->
+  <div class="petal" style="width:80px;height:80px;background:var(--terracotta);left:8%;top:80%;animation-duration:18s;animation-delay:0s;"></div>
+  <div class="petal" style="width:50px;height:50px;background:var(--gold);left:22%;top:88%;animation-duration:22s;animation-delay:4s;"></div>
+  <div class="petal" style="width:65px;height:65px;background:var(--rose);left:75%;top:85%;animation-duration:20s;animation-delay:2s;"></div>
+  <div class="petal" style="width:40px;height:40px;background:var(--terracotta);left:88%;top:90%;animation-duration:16s;animation-delay:7s;"></div>
+
+  <!-- small label above names — EDIT THIS TEXT -->
+  <p class="hero-eyebrow">19 May 2001 &nbsp;·&nbsp; Silver Anniversary &nbsp;·&nbsp; 19 May 2026</p>
+
+  <!-- big names — EDIT THESE -->
+  <h1 class="hero-names">
+    <span class="name-rashmi">Rashmi</span>
+    <span class="amp">&amp;</span>
+    <span class="name-bharat">Bharat</span>
+  </h1>
+
+  <!-- date below names — EDIT THIS -->
+  <p class="hero-date">19 May 2001 — 19 May 2026</p>
+
+  <!-- thin gold vertical line — purely decorative -->
+  <div class="hero-divider"></div>
+
+
+  <!-- scroll down arrow -->
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+  RELATIVES VIDEO SECTION
+  - Change section heading, label, subtitle freely
+  - To add your video: see the big comment inside .video-embed-area below
+  - Change .vc-title to describe your video
+  - Change .vc-note to any caption
+============================================================ -->
+<section id="relatives">
+  <div class="s-inner">
+
+   
+
+    <!-- EDIT: section heading — <em> text will be in terracotta colour -->
+    <h2 class="s-title reveal">A small<em>Wrapped for you.</em></h2>
+
+
+
+    <div class="video-single-card reveal">
+
+      <!-- VIDEO GOES HERE -->
+      <div class="video-embed-area">
+
+        <!--
+          ============================================================
+          PASTE YOUR VIDEO HERE — choose one option:
+
+          OPTION A — YouTube embed (recommended):
+            Step 1: Open your video on YouTube
+            Step 2: Click Share → Embed
+            Step 3: Copy the <iframe> code
+            Step 4: Delete the <div class="video-placeholder"> block below
+            Step 5: Paste your iframe here and add style="position:absolute;inset:0;width:100%;height:100%;border:none"
+
+            Example (replace XXXXXXXXX with your video ID):
+            <iframe
+              src="https://www.youtube.com/embed/XXXXXXXXX"
+              style="position:absolute;inset:0;width:100%;height:100%;border:none"
+              allowfullscreen>
+            </iframe>
+
+          OPTION B — Local MP4 video file:
+            Put your video file (e.g. family.mp4) in the same folder as this HTML.
+            Delete the placeholder div and paste:
+            <video src="family.mp4" controls
+              style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+            </video>
+
+          OPTION C — Google Drive video:
+            1. Upload to Drive → Share → change permissions to "Anyone with link"
+            2. Copy the file ID from the URL
+            3. Use this (replace FILE_ID):
+            <iframe
+              src="https://drive.google.com/file/d/FILE_ID/preview"
+              style="position:absolute;inset:0;width:100%;height:100%;border:none"
+              allow="autoplay">
+            </iframe>
+          ============================================================
+        -->
+
+        <!-- DELETE THIS PLACEHOLDER BLOCK when you add your video above -->
+        <div class="video-placeholder">
+          <div class="play-circle">
+            <div class="play-triangle"></div>
+          </div>
+          <div class="video-placeholder-text">
+            Paste your video embed here<br>
+            See the instructions in the code comments above
+          </div>
+        </div>
+
+      </div>
+
+      <!-- caption bar below video -->
+      <div class="video-caption-bar">
+        <div> 
+          <span class="vc-tag">Family video message</span>
+          <!-- EDIT: video title / description -->
+          <div class="vc-title">From all of us — with love</div>
+        </div>
+        <!-- EDIT: right side note -->
+        <div class="vc-note">
+          Wrapped
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+  PERSONAL LETTERS / Q&A SECTION (no password — open for all)
+  - Edit the heading, subtitle freely
+  - Each .qna-card = one question + answer pair
+  - To add more Q&As: copy a full .qna-card block and paste below the last one
+  - To remove a Q&A: delete the .qna-card block
+  - Edit .qna-num for the label (e.g. "Question 01")
+  - Edit .qna-question for the question text
+  - Edit .qna-answer for the answer — use <strong>Name:</strong> for attribution
+============================================================ -->
+
+    
+     
+
+      <!--
+        TO ADD MORE Q&A CARDS:
+        Copy the block below and paste it after the last .qna-card
+        Then change the question number, question text and answers.
+
+        <div class="qna-card reveal">
+          <span class="qna-num">Question 05</span>
+          <div class="qna-question">
+            "Your question here?"
+          </div>
+          <div class="qna-answer">
+            <strong>Rashmi:</strong> Her answer.<br><br>
+            <strong>Bharat:</strong> His answer.
+          </div>
+        </div>
+      -->
+
+  
+
+<!-- ============================================================
+  TIMELINE SECTION
+  - Each .tl-item = one milestone
+  - Items alternate left / right — add class "right" to make it go right side
+  - Edit .tl-year for the year label
+  - Edit .tl-text for the memory / description
+  - To add a new milestone: copy a .tl-item block and paste after the last one
+  - To remove: delete the entire .tl-item block
+============================================================ -->
+
+
+<!-- ============================================================
+  MEMORIES / PHOTO GRID (Pinterest masonry style)
+  - Each .pin-item = one photo slot
+  - To add a real photo: replace the <div class="pin-placeholder"> block inside
+    a .pin-item with: <img src="your-photo.jpg" style="width:100%;display:block;border-radius:18px;" alt="description">
+  - To add more slots: copy a full .pin-item block and paste after the last one
+  - To remove a slot: delete the entire .pin-item block
+  - Put your image files in the same folder as this HTML file
+============================================================ -->
+<section id="memories">
+  <div class="s-inner">
+
+    <!-- EDIT: section label -->
+    <span class="s-label reveal">Twenty-five years</span>
+
+    <!-- EDIT: section heading -->
+    <h2 class="s-title reveal">A life in <em>photographs.</em></h2>
+
+
+    <div class="gold-bar reveal"></div>
+
+    <div class="pin-grid reveal">
+
+      <!-- PHOTO SLOT 1 -->
+      <div class="pin-item">
+        <img src="https://lh3.googleusercontent.com/d/1T39FToQIhAgp40ueQSzF_s-dEFNNmmNo"
+        style="width:100%;display:block;border-radius:18px;">
+      </div>
+
+      <!-- PHOTO SLOT 2 -->
+      <div class="pin-item">
+        <img src="https://lh3.googleusercontent.com/d/1lWeYi1O_HseTIxNU1XorkzaRfLV2r8pd"
+             alt="RB photo"
+             style="width:100%;display:block;border-radius:18px;">
+             
+      </div>
+
+      <!-- PHOTO SLOT 3 -->
+      <div class="pin-item">
+        <img src="https://lh3.googleusercontent.com/d/1txkiuLHdPU1Z-GVrxxM_Q1Hcp-Vxrm7A"
+        style="width:100%;display:block;border-radius:18px;">
+      </div>
+
+      <!-- PHOTO SLOT 4 -->
+      <div class="pin-item">
+        <img src="https://lh3.googleusercontent.com/d/1v9xIyg4PszjRF0t5ZvUmWn0o5BM6ExCe"
+        style="width:100%;display:block;border-radius:18px;">
+      </div>
+
+      <!-- PHOTO SLOT 5 -->
+      <div class="pin-item">
+        <img src="https://lh3.googleusercontent.com/d/16G4-w3c6ABhFEoMqhpXamDUA421iycqo"
+        style="width:100%;display:block;border-radius:18px;">
+        </div>
+      </div>
+
+      <!-- PHOTO SLOT 6 -->
+      <div class="pin-item">
+      <img src="https://lh3.googleusercontent.com/d/1X7KetH2pEKaPvH0sImXqTuxTe87qRnNu"
+      style="width:100%;display:block;border-radius:18px;">
+      </div>
+
+      <!-- PHOTO SLOT 7 -->
+      <div class="pin-item">
+        <img src="https://lh3.googleusercontent.com/d/1dM9IHtgc_9wfNn3d2Ib-4Fjwm3u2-vtf"
+        style="width:100%;display:block;border-radius:18px;">
+      </div>
+
+      <!-- PHOTO SLOT 8 -->
+      <div class="pin-item">
+        <img src="https://lh3.googleusercontent.com/d/1dY2s6qunFSJF3VMiqr1FmrPD3_dYCbHr"
+        style="width:100%;display:block;border-radius:18px;">
+      </div>
+
+      <div class="pin-item">
+        <img src="https://lh3.googleusercontent.com/d/1GPf3s6pzJaIsG3KnxG72jPtcc82GmkS8"
+        style="width:100%;display:block;border-radius:18px;">
+      </div>
+
+      <div class="pin-item">
+        <img src="https://lh3.googleusercontent.com/d/10z283iC7RxLhXANki6XzAQMvUoGpIUMt"
+        style="width:100%;display:block;border-radius:18px;">
+      </div>
+
+      <div class="pin-item">
+        <img src="https://lh3.googleusercontent.com/d/1kWB9gAPpuc8wq2rvB4l6TN50j2TCmI98"
+        style="width:100%;display:block;border-radius:18px;">
+      </div>
+
+      <div class="pin-item">
+        <img src="https://lh3.googleusercontent.com/d/1n3E8PD3m27MM3Mhe1olRroxxlDrIYDOm"
+        style="width:100%;display:block;border-radius:18px;">
+      </div>
+
+      <div class="pin-item">
+        <img src="https://lh3.googleusercontent.com/d/1xXSTekqj39J2i2PpuJlVhmCHOPCDbHXo"
+        style="width:100%;display:block;border-radius:18px;">
+      </div>
+
+      <div class="pin-item">
+        <img src="https://lh3.googleusercontent.com/d/1OpOhDkPVZC968YWrTXHtS3coGU4QCXX9"
+        style="width:100%;display:block;border-radius:18px;">
+      </div>
+
+      <div class="pin-item">
+        <img src="https://lh3.googleusercontent.com/d/1DdZ5ZxtGfZ0GWhPt5rxXKetC4giJQFF0"
+        style="width:100%;display:block;border-radius:18px;">
+      </div>
+
+      <div class="pin-item">
+        <img src="https://lh3.googleusercontent.com/d/1Rmt1X4_KAw503hKtdi0QZA7H77AnZB2v"
+        style="width:100%;display:block;border-radius:18px;">
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<button id="popper-btn" onclick="popConfetti()" title="Celebrate!">🎉</button>
+
+<!-- ============================================================
+  FOOTER
+  - Change "Rashmi & Bharat" in .footer-names
+  - Change the date in .footer-years
+  - Add / remove children names by copying / deleting <span class="child-name"> lines
+  - Change .footer-made for the final credit line
+============================================================ -->
+<footer>
+  <canvas class="footer-stars" id="footer-stars"></canvas>
+  <div class="footer-inner">
+
+    <!-- decorative ornament — keep or remove -->
+    <div class="footer-ornament">✦ &nbsp; ✦ &nbsp; ✦</div>
+
+    <!-- EDIT: names in footer -->
+    <h2 class="footer-names">Rashmi & Bharat</h2>
+
+    <!-- EDIT: date range -->
+    <p class="footer-years">19 May 2001 &nbsp;—&nbsp; 19 May 2026</p>
+
+    <div class="footer-divider"></div>
+
+    <div class="children-section">
+      <!-- EDIT: label above names -->
+      <span class="children-label">Made with love by</span>
+
+      <div class="children-names">
+        <!-- EDIT: replace with real children / family names -->
+        <!-- Copy a <span> line to add more names, delete one to remove -->
+        <span class="child-name">Siddhi</span>
+        <span class="child-name">Mahi</span>
+      </div>
+    </div>
+
+    <div class="footer-divider"></div>
+
+    <!-- EDIT: final line -->
+    <p class="footer-made">25th Anniversary &nbsp;·&nbsp; 19 May 2026 &nbsp;·&nbsp; With all our love</p>
+
+  </div>
+</footer>
+
+<!-- ============================================================
+  JAVASCRIPT — you don't need to edit anything below here
+  unless noted with a comment
+============================================================ -->
+<script>
+
+/* ── PASSWORD GATE ── */
+// EDIT: change 'family2025' to whatever password you want
+const GATE_PASSWORD = 'silver2007';
+
+function checkGate() {
+  const val = document.getElementById('gate-input').value.trim();
+  const err = document.getElementById('gate-err');
+  if (val.toLowerCase() === GATE_PASSWORD.toLowerCase()) {
+    const gate = document.getElementById('gate');
+    gate.style.opacity = '0';
+    gate.style.transition = 'opacity 0.6s ease';
+    setTimeout(() => gate.remove(), 600);
+  } else {
+    err.textContent = 'Incorrect — try again.';
+    document.getElementById('gate-input').value = '';
+    document.getElementById('gate-input').focus();
+    setTimeout(() => err.textContent = '', 2500);
+  }
+}
+
+/* Loader — hides after page loads */
+window.addEventListener('load', () => {
+  setTimeout(() => document.getElementById('loader').classList.add('hide'), 1800);
+});
+
+/* Nav — adds background when you scroll down */
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', scrollY > 60);
+});
+
+/* Stars — animated twinkling stars on the background and footer */
+function drawStars(canvasId, starCount, starColor) {
+  const canvas = document.getElementById(canvasId);
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let stars = [];
+
+  function resize() {
+    canvas.width  = canvas.offsetWidth;
+    canvas.height = canvas.offsetHeight;
+    stars = Array.from({ length: starCount }, () => ({
+      x:     Math.random() * canvas.width,
+      y:     Math.random() * canvas.height,
+      r:     Math.random() * 1.4 + 0.3,
+      speed: Math.random() * 0.008 + 0.003,
+      phase: Math.random() * Math.PI * 2,
+    }));
+  }
+
+  function draw(t) {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    stars.forEach(s => {
+      const opacity = 0.2 + 0.6 * (0.5 + 0.5 * Math.sin(s.phase + t * s.speed));
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = starColor.replace('A', opacity.toFixed(2));
+      ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+  requestAnimationFrame(draw);
+}
+
+/* make the background stars canvas fill the whole page height */
+const bgCanvas = document.getElementById('stars-canvas');
+bgCanvas.style.width  = '100%';
+bgCanvas.style.height = '100%';
+
+drawStars('stars-canvas',  200, 'rgba(201,150,58,A)');  /* golden stars on cream bg */
+drawStars('footer-stars',  130, 'rgba(232,201,122,A)'); /* lighter stars in footer */
+
+/* Scroll reveal — fades elements in as you scroll to them */
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+/* Timeline — slides timeline items in as you scroll */
+const tlObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.2 });
+document.querySelectorAll('.tl-item').forEach(el => tlObserver.observe(el));
+
+/* ── PARTY POPPER ── 
+const CONFETTI_COLORS = [
+  '#C9963A','#E8C97A','#C47A5A','#FFD700',
+  '#FF69B4','#DDA0DD','#87CEEB','#98FB98'
+  
+];
+let popCanvas, popCtx, pieces = [], running = false;*/
+
+const CONFETTI_COLORS = [
+  '#C9963A','#E8C97A','#C47A5A','#FFD700',
+  '#FF69B4','#DDA0DD','#87CEEB','#98FB98',
+  '#FF4D6D','#FF8FA3'  /* ← add these two for hearts */
+];
+
+let popCanvas = null;
+let popCtx    = null;
+let pieces    = [];
+let running   = false;
+
+/*function popConfetti() {
+  if (!popCanvas) {
+    popCanvas = document.createElement('canvas');
+    popCanvas.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:9000;';
+    document.body.appendChild(popCanvas);
+    popCtx = popCanvas.getContext('2d');
+    window.addEventListener('resize', () => {
+      popCanvas.width  = window.innerWidth;
+      popCanvas.height = window.innerHeight;
+    });
+  }
+  popCanvas.width  = window.innerWidth;
+  popCanvas.height = window.innerHeight;
+
+  
+  pieces = Array.from({ length: 180 }, () => {
+    const isHeart = Math.random() < 0.3; 
+    return {
+      x:       Math.random() * window.innerWidth,
+      y:       -20 - Math.random() * 300,      
+      vx:      (Math.random() - 0.5) * 2.5,
+      vy:      1.5 + Math.random() * 3,
+      w:       isHeart ? 14 : 6 + Math.random() * 7,
+      h:       isHeart ? 14 : 8 + Math.random() * 8,
+      color:   CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
+      angle:   Math.random() * 360,
+      spin:    (Math.random() - 0.5) * 3,
+      opacity: 1,
+      gravity: 0.04 + Math.random() * 0.06,
+      isHeart: isHeart,
+      size:    10 + Math.random() * 10,
+    };
+  });
+
+  if (!running) { running = true; animatePop(); }
+}*/
+
+function popConfetti() {
+  /* always recreate canvas fresh on each click */
+  if (popCanvas) {
+    popCanvas.remove();
+    popCanvas = null;
+  }
+
+  popCanvas = document.createElement('canvas');
+  popCanvas.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:9000;';
+  document.body.appendChild(popCanvas);
+  popCtx = popCanvas.getContext('2d');
+  popCanvas.width  = window.innerWidth;
+  popCanvas.height = window.innerHeight;
+
+  window.addEventListener('resize', () => {
+    if (popCanvas) {
+      popCanvas.width  = window.innerWidth;
+      popCanvas.height = window.innerHeight;
+    }
+  });
+
+  pieces = Array.from({ length: 180 }, () => {
+    const isHeart = Math.random() < 0.3;
+    return {
+      x:       Math.random() * window.innerWidth,
+      y:       -20 - Math.random() * 300,
+      vx:      (Math.random() - 0.5) * 2.5,
+      vy:      1.5 + Math.random() * 3,
+      w:       isHeart ? 14 : 6 + Math.random() * 7,
+      h:       isHeart ? 14 : 8 + Math.random() * 8,
+      color:   CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
+      angle:   Math.random() * 360,
+      spin:    (Math.random() - 0.5) * 3,
+      opacity: 1,
+      gravity: 0.04 + Math.random() * 0.06,
+      isHeart: isHeart,
+      size:    10 + Math.random() * 10,
+    };
+  });
+
+  running = true;
+  animatePop();
+}
+
+function drawHeart(ctx, x, y, size, color, opacity) {
+  ctx.save();
+  ctx.globalAlpha = Math.max(0, opacity);
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.moveTo(x, y + size * 0.3);
+  ctx.bezierCurveTo(x, y, x - size * 0.5, y, x - size * 0.5, y + size * 0.3);
+  ctx.bezierCurveTo(x - size * 0.5, y + size * 0.65, x, y + size * 0.9, x, y + size);
+  ctx.bezierCurveTo(x, y + size * 0.9, x + size * 0.5, y + size * 0.65, x + size * 0.5, y + size * 0.3);
+  ctx.bezierCurveTo(x + size * 0.5, y, x, y, x, y + size * 0.3);
+  ctx.fill();
+  ctx.restore();
+}
+
+function animatePop() {
+  popCtx.clearRect(0, 0, popCanvas.width, popCanvas.height);
+  let alive = false;
+
+  pieces.forEach(p => {
+    p.x     += p.vx;
+    p.y     += p.vy;
+    p.vy    += p.gravity;
+    p.angle += p.spin;
+    p.vx    *= 0.998;
+
+    /* wrap horizontally so pieces don't just fall off sides */
+    if (p.x < -20)                    p.x = popCanvas.width  + 20;
+    if (p.x > popCanvas.width  + 20)  p.x = -20;
+
+    if (p.y < popCanvas.height + 30) {
+      alive = true;
+      /* fade out in bottom 20% of screen */
+      if (p.y > popCanvas.height * 0.8) {
+        p.opacity -= 0.018;
+      }
+    }
+
+    if (p.isHeart) {
+      drawHeart(popCtx, p.x - p.size * 0.5, p.y - p.size * 0.5, p.size, p.color, p.opacity);
+    } else {
+      popCtx.save();
+      popCtx.globalAlpha = Math.max(0, p.opacity);
+      popCtx.translate(p.x, p.y);
+      popCtx.rotate(p.angle * Math.PI / 180);
+      popCtx.fillStyle = p.color;
+      popCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      popCtx.restore();
+    }
+  });
+
+  if (alive) requestAnimationFrame(animatePop);
+  else {
+    running = false;
+    popCtx.clearRect(0, 0, popCanvas.width, popCanvas.height);
+  }
+}
+
+
+
+</script>
+</body>
+</html>
